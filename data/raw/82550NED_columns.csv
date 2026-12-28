@@ -1,0 +1,23 @@
+Type,Key,Title,Unit,Decimals,Description
+Dimension,Woningtype,Woningtype,,,
+Dimension,Bouwjaarklasse,Bouwjaarklasse,,,"De aanduiding van het bouwjaar van een pand, waarin een woning zich bevindt. Oorspronkelijk als het pand bouwkundig gereed is of wordt opgeleverd. Latere wijziging aan een pand leidt niet tot wijziging van het bouwjaar. Bij een verblijfobject dat in meerdere panden is gelegen, wordt het oudste bouwjaar genomen."
+GeoDimension,RegioS,Regio's,,,
+TimeDimension,Perioden,Perioden,,,
+Topic,BeginstandWoningvoorraad_1,Beginstand woningvoorraad,aantal,0.0,"Woningvoorraad aan het begin van de verslagperiode.
+De kleinste binnen één of meer panden gelegen en voor woondoeleinden geschikte eenheid van gebruik, ontsloten via een eigen toegang vanaf de openbare weg, een erf of een gedeelde verkeersruimte.
+Voorbeelden zijn vrijstaande woningen, eengezinswoningen, flat- of portiekwoningen, studentenhuizen.
+Alle verblijfsobjecten met minimaal een woonfunctie en eventueel een of meer andere gebruiksfuncties worden als woning aangemerkt."
+Topic,GemiddeldeOppervlakte_2,Gemiddelde oppervlakte,m2,0.0,"Gemiddelde gebruiksoppervlakte van woningen (verblijfsobject met minstens een woonfunctie).
+Alleen woningen met een oppervlakte vanaf 14 tot en met 2700 m2 worden meegeteld.
+De gemiddelde oppervlakte wordt alleen getoond als er minimaal 20 woningen bekend zijn.
+
+De gebruiksruimte kan onderverdeeld worden in ’woonruimte’ en ’overige inpandige ruimte’.
+Tot de ‘woonruimte’ behoren de ruimten hoger dan 2 meter die bouwkundig gezien niet slechts als bergruimte bedoeld zijn. 
+Tot de ‘overige inpandige ruimten’ behoren:
+- de ruimten waarvan het hoogste punt tussen 1,50 meter en 2,00 meter hoog is; 
+- de ruimten die deels lager zijn dan 2,00 meter en deels, maar voor niet meer dan 4,0 m2 aaneengesloten, hoger dan 2,00 meter;
+- de ruimten die bouwkundig gezien slechts geschikt zijn als bergruimte. Voorbeelden hiervan zijn een inpandige kelder, fietsenstalling of een garage;
+- een bergzolder, dat wil zeggen een zolder die alleen toegankelijk is met wegklapbare, opvouwbare of eenvoudig verwijderbare trap en/of een zolder met onvoldoende daglicht (raamoppervlakte kleiner dan 0,5m²) of wanneer sprake is van een niet te belopen zolder.
+
+Voor de exacte definiëring zie NEN 2580.
+"

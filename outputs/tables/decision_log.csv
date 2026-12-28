@@ -1,0 +1,40 @@
+Decision,Choice,Reason
+Emission boundary,A1-A3 (cradle-to-gate),Finish the project first; A4-A5 can be added later
+Households,Private households only,"They live in ordinary dwellings, the stock the model tracks"
+Household forecast table,CBS 86030NED,Central forecast with household counts
+Households in 2025,Forecast base year,One consistent series; avoids an artificial jump
+Uncertainty scenarios S4/S5,Not included,Keep the scope manageable; the CBS interval is a sensitivity test instead
+Material intensities,Van Oorschot et al. (CML/CBS),"Post-2000 Dutch dwellings, several types"
+Source of S2025,"CBS 82550NED national total (8,274,478), not 82235NED",82235NED stock columns are rounded to thousands; 82550NED gives the exact count and equals 81955NED eindstand 2024
+Cohorts,"12 construction classes of 82550NED (1 Jan 2025), each spread evenly over its build years","Demolition rates rise steeply with age, so one midpoint age per wide class understates the class rate; 'Vanaf 2025' (4) and 'Onbekend' (9 dwellings) absorbed by scaling to S2025"
+Oldest cohort build year,1800 for class '1000 tot 1850' (test 1750 / 1840),Midpoint 1425 is meaningless; result moves lambda by about 3% across 1750-1840
+Weibull shape k,2.95 (Deetman et al. 2020 Western Europe; Yang et al. 2022),Literature value; low/high 1.97 and 4.16 from the same table
+Lambda calibration,"Bisection to mean CBS sloop 2020-2024 (10,376 per year)","Gives lambda about 218 yr (mean lifetime about 194 yr), longer than the literature because Dutch demolition is rare"
+Same survival curve for all cohorts,One calibrated Weibull curve for all cohorts,Pre-1905 dwellings take about 27% of modelled demolitions under one curve; the mismatch with CBS stock changes by construction period is reported as a limitation
+Floor area per new dwelling a_new,"Mean GO of dwellings built 2015-2024 (82550NED, 1 Jan 2026): 116.2 m2",Latest complete construction class; 2025-built (97.7 m2) and 2005-2014 (125.8 m2) as low/high
+Dwelling-type shares w_j,"Floor-area shares, not dwelling shares","MI is per m2, so the weights must be shares of floor area"
+Split within single/multi-family,From Van Oorschot et al. (2020) Appendix C post-2000 tonnes / Table B1 totals,CBS gives only single vs multi-family; Van Oorschot has four types; same source keeps the typology consistent
+MI unit,"kg per m2 GO, used as published (no g conversion)",Van Oorschot converted EIB & Metabolic BVO values to GO with form factors (Tabel 3.2)
+Emission factor source,"OEKOBAUDAT 2024-III (BMWSB/BBSR), generic datasets, EN 15804+A2, module A1-A3",ICE Educational V5.0 (the current ICE release) limits use to teaching and learning and excludes research and carbon calculations; OEKOBAUDAT is free and without restrictions and closer to Dutch production than UK data
+GWP indicator,"GWP-fossil + GWP-luluc, A1-A3 (GWP excluding biogenic carbon)",Consistent with not subtracting biogenic carbon; luluc adds less than 1% except for timber
+Choice of datasets,One generic dataset per material (central); low/high from neighbouring datasets,Industry average or specific dataset only where no generic one fits; see emission_factor_selection.csv
+Material set,"Ten Van Oorschot groups with a matching emission-factor dataset, two mixed groups with an average factor; 'other' is not covered",Three mixed groups have no matching dataset; 'other' is 0.1% of the mass
+Biogenic carbon in timber,Not subtracted; reported as a memo line,"Module C (release) is outside A1-A3, so netting uptake would be one-sided"
+r in the sensitivity test,Linear drift of r to +/-2% by 2050,A different constant r would force a one-off jump in 2025 because r is defined by S2025/H(2025)
+MI in the sensitivity test,Range between Van Oorschot and Deetman/Marinova (Tabel B3); -/+25% where that range is one-sided or missing,Sprecher et al. 2022 has no post-2000 dwelling values
+Check of N(2025),"New build vs CBS nieuwbouw and all additions vs nieuwbouw + overige toevoeging, both within +/-25%",N(t) is split into new build and conversions
+Conversions,N(t) split into new build (1 - c) N(t) and conversions c N(t); c = 24.0% (82235NED 2020-2024); conversions need no new material,"N(t) covers all CBS additions, not only nieuwbouw; conversions reuse buildings"
+Lifetime vs literature,Calibrated lambda kept; Deetman et al. 2020 (mean 63 yr) and Yang et al. 2022 (130 yr) run as an extra test,"Dutch sloop is rare: calibration gives a mean lifetime of about 194 yr, three times Deetman's value; it sets the replacement part"
+Housing shortage (limitation),Not modelled: D(2025) = S2025,r = S2025/H(2025) treats the 2025 stock as meeting all need; building to clear the shortage is outside the model
+Usable/gross ratio g,"From Van Oorschot's form factors (Tabel 3.2), weighted with the type shares; PBL 0.76 shown for comparison",The MI were converted from BVO to GO with these factors; converting back with the same factors keeps the benchmark consistent
+Benchmark check,"Two-sided: emissions per m2 gross within DGBC/NIBE 190-373, also with the averaged groups at their low and high factor","A one-sided check passes any low value, including one caused by missing materials"
+Concrete cement type,Generic C25/30 central; OEKOBAUDAT C30/37 with blast-furnace cement (CEM III) as an extra test,Dutch ready-mix often uses CEM III; the Dutch NMD is not freely available
+r drift in the sensitivity test,r constant in S0-S3; the drift is a separate part of S1 ('occupancy'),With drift in every scenario S0 no longer builds only replacements
+Household forecast uncertainty,h(t) and P(t) at the 67% interval bounds of CBS 86036NED as extra tests,The input that matters most for the main question
+Dwelling size and household size,Central: every new dwelling 116.2 m2 with the same type mix; variant: one-person household growth gets multi-family floor area and MI,Makes the emission split differ from the dwelling split
+Literature lifetimes in the results,"Deetman et al. 2020 reported as inconsistent with Dutch demolitions, not as a bound; Yang et al. 2022 kept as a high-replacement case","On the 2025 stock, Deetman implies about 26 times and Yang 3.3 times the observed CBS demolitions; the sensitivity table reports the implied 2025 demolitions of every test"
+Household interval wording,"h(t) or P(t) held at a 67% bound in every year: a bounding path, not a 67% range of the share",CBS gives the interval per year; a path at the bound in every year is extreme
+CEM III result,Reported as 20% lower,"The variant also differs in data type (company-specific vs generic, which carries a surcharge) and strength class"
+Groups without a single emission factor,"Average of the low and high factor for other construction minerals and other metals, included in the headline total",The mix within each group is unknown; leaving 23% of the mass out would understate the total. The low-high range is still reported
+Sensitivity tests,"Eleven one-at-a-time tests, reported for total S1 emissions",Keeps the section on the inputs that matter for total emissions; the household-size share range is reported as a limitation
+Other withdrawals,"Modelled as a fixed share of the stock (82235NED overige onttrekking, 2020-2024: 0.098% a year), spread evenly over the cohorts","About 7,900 dwellings a year leave the stock without demolition; without them the model would give about 8% fewer additions than CBS recorded in 2020-2024"

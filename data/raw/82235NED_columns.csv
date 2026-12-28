@@ -1,0 +1,28 @@
+Type,Key,Title,Unit,Decimals,Description
+TimeDimension,Perioden,Perioden,,,
+Topic,BeginstandVoorraad_1,Beginstand voorraad,x 1 000,0.0,"Aantal aan het begin van de periode.
+In sommige gevallen is vanaf 2012 in de BAG een mutatie doorgevoerd, waarbij het adresgegeven pas geldig is ná de geldigheid van de mutatie of het adresgegeven is na de peildatum ingetrokken. Deze mutatie is dan op dat moment niet adresseerbaar en wordt niet als mutatie meegenomen in de publicatie. In dat geval wijkt de eindstand af van de beginstand plus het saldo van de mutatie, of de beginstand wijkt af van de eindstand van het voorgaande jaar."
+Topic,Nieuwbouw_2,Nieuwbouw,aantal,0.0,"Door nieuwbouw aan de voorraad toegevoegd.
+"
+Topic,OverigeToevoeging_3,Overige toevoeging,aantal,0.0,"Om andere redenen dan nieuwbouw aan de voorraad toegevoegd, bijvoorbeeld splitsing, verbouw of verandering van gebruiksfunctie.
+"
+Topic,OverigeOnttrekking_4,Overige onttrekking,aantal,0.0,"Om andere redenen dan sloop onttrokken aan de voorraad, zoals samenvoeging of verandering van gebruiksfunctie."
+Topic,Woningbouw_5,Woningbouw,aantal,0.0,Nieuwbouw plus het saldo van overige toevoegingen en onttrekkingen.
+Topic,Sloop_6,Sloop,aantal,0.0,"Door sloop aan de voorraad onttrokken.	
+"
+Topic,Correctie_7,Correctie,aantal,0.0,"Saldo van negatieve en positieve (administratieve) correcties. 
+De administratieve correcties zijn vaak het gevolg van een dubbeltelling, zoals nieuwbouwwoningen die twee keer zijn toegevoegd. Daarnaast gaat het over eerder gesloopte woningen die niet zijn doorgegeven, of nieuwbouwwoningen die abusievelijk zijn opgenomen maar in het betreffende jaar (nog) niet zijn gebouwd.
+Voor de periode tot 2012 geldt dat de correcties in het betreffende jaar werden vastgesteld na afstemming met de gemeenten ten behoeve van de definitieve cijfers. 
+Vanaf 2012 vallen onder correcties op basis van de BAG:
+- Een mutatie die betrekking heeft op een al eerder gepubliceerde periode.
+- Een mutatie die een onlogische statusovergang van een verblijfsobject oplevert; bijvoorbeeld van ‘in gebruik’ naar ‘gevormd’.
+- Een mutatie van een verblijfsobject die al in eerdere periode(n) aan de voorraad is toegevoegd en/of onttrokken.
+
+Eenmalige correcties op dubbeltellingen in 2012 en 2013:
+Sommige woningen die in 2012 en 2013 op basis van de BAG als nieuwbouw werden afgeleid, stonden al geregistreerd in het tot 2012 gebruikte CBS-Woningregister. De woningen die van 1992 tot 2012 al zijn aangemeld als nieuwbouw zijn in de definitieve cijfers verwerkt onder 'Correctie'. 
+Woningen die van 2010 tot 2012 in de CBS-Woningenquête al waren afgemeld vanwege sloop, doch ook als sloop zijn afgeleid uit de BAG, zijn alleen in verslagjaar 2012 opgenomen onder 'Correctie'. In 2013 was het aantal dubbel getelde sloop te gering voor het toepassen van een correctie."
+Topic,SaldoVoorraad_8,Saldo voorraad,aantal,0.0,"Het aantal dat aan de voorraad is toegevoegd minus het aantal dat aan de voorraad is onttrokken, plus correcties.
+Voor alle jaren vóór 2012 geldt dat saldo voorraad (toevoegingen minus onttrekkingen plus correcties) gelijk is aan de groei van de woningvoorraad (eindstand minus beginstand).
+In sommige gevallen is vanaf 2012 in de BAG een mutatie doorgevoerd, waarbij het adresgegeven pas geldig is ná de geldigheid van de mutatie of het adresgegeven is na de peildatum ingetrokken. Deze mutatie is dan op dat moment niet adresseerbaar en wordt niet als mutatie meegenomen in de publicatie. In dat geval wijkt de eindstand af van de beginstand plus het saldo van de mutatie, of de beginstand wijkt af van de eindstand van het voorgaande jaar."
+Topic,EindstandVoorraad_9,Eindstand Voorraad,x 1 000,0.0,"Aantal in de voorraad aan het einde van de periode.
+In sommige gevallen is vanaf 2012 in de BAG een mutatie doorgevoerd, waarbij het adresgegeven pas geldig is ná de geldigheid van de mutatie of het adresgegeven is na de peildatum ingetrokken. Deze mutatie is dan op dat moment niet adresseerbaar en wordt niet als mutatie meegenomen in de publicatie. In dat geval wijkt de eindstand af van de beginstand plus het saldo van de mutatie, of de beginstand wijkt af van de eindstand van het voorgaande jaar."

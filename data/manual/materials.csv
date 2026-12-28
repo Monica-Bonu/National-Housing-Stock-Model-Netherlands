@@ -1,0 +1,17 @@
+# The 13 material groups of Van Oorschot et al. (2020), Table B1, in the column order of the MI table.
+# emission_factor: 'dataset' = one OEKOBAUDAT dataset per material (emission_factor_selection.csv);
+# 'excluded' = mixed group without a single dataset (note gives the reason). colour: one colour-blind-safe colour (Okabe-Ito) per material type.
+material,name,group,emission_factor,note,colour
+staal,Steel,metal,dataset,,#0072B2
+koper,Copper,metal,dataset,,#0072B2
+aluminium,Aluminium,metal,dataset,,#0072B2
+overig_metaal,Other metals,metal,excluded,Mixed group of unspecified metals: no single dataset,#0072B2
+hout,Timber,biobased,dataset,,#009E73
+beton,Concrete,mineral,dataset,,#E69F00
+baksteen,Clay brick,mineral,dataset,,#E69F00
+overige_constructiemineralen,Other construction minerals,mineral,excluded,"Mixed group (stone, sand, bitumen, sand-lime brick, gypsum; Van Oorschot p. 23-24): no single dataset",#E69F00
+glas,Glass,mineral,dataset,,#E69F00
+keramiek,Ceramics,mineral,dataset,,#E69F00
+plastic,Plastics,fossil-based,dataset,,#CC79A7
+isolatie,Insulation,other,dataset,,#4D4D4D
+overig,Other,other,excluded,"Mixed group (electronics, glue, paint, paper; Van Oorschot p. 24): no single dataset",#4D4D4D

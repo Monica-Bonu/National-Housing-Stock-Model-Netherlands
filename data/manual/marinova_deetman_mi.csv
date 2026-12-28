@@ -1,0 +1,7 @@
+# Alternative material intensities, kg per m2 GO, not cohort-specific (6 materials). Used for the MI sensitivity test only.
+# Source: Deetman et al. (2020) and Marinova et al. (2020), as compiled and converted to GO in Van Oorschot et al. (2020), Bijlage B, Tabel B3 (p. 73).
+type,staal,koper,aluminium,hout,beton,glas
+vrijstaand,35.63,1.73,3.56,53.07,846.33,2.68
+serieel,32.89,0.01,0.23,34.97,1208.13,1.07
+appartement,97.36,0.31,1.94,37.17,955.92,6.35
+woonflat,116.98,0.01,2.20,54.48,910.21,4.42

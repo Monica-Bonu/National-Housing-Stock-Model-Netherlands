@@ -1,0 +1,56 @@
+Type,Key,Title,Unit,Decimals,Description
+Dimension,Geslacht,Geslacht,,,
+Dimension,PrognoseInterval,Prognose(-interval),,,
+TimeDimension,Perioden,Perioden,,,
+TopicGroup,,Personen in huishoudens,,,"Bevolking van Nederland naar positie in het huishouden, 1 januari.
+
+Bevolking
+De bewoners van een bepaald gebied. In de CBS-bevolkingsaantallen zijn uitsluitend personen begrepen die zijn opgenomen in het bevolkingsregister van een Nederlandse gemeente. In principe wordt iedereen die voor onbepaalde tijd in Nederland woont, opgenomen in het bevolkingsregister van de woongemeente. Personen die tot de bevolking van Nederland behoren, maar voor wie geen vaste woonplaats valt aan te wijzen, zijn opgenomen in het bevolkingsregister van de gemeente 's-Gravenhage. In de bevolkingsregisters zijn niet opgenomen de in Nederland wonende personen waarvoor uitzonderingsregels gelden met betrekking tot opneming in de bevolkingsregisters (bijvoorbeeld diplomaten en NAVO militairen) en personen die niet legaal in Nederland verblijven.
+
+Huishouden
+Particulier of institutioneel huishouden.
+
+Particulier huishouden
+Eén of meer personen die samen een woonruimte bewonen en zichzelf daar niet-bedrijfsmatig voorzien in de dagelijkse levensbehoeften.
+
+Institutioneel huishouden
+Eén of meer personen die samen een woonruimte bewonen en daar bedrijfsmatig worden voorzien in dagelijkse levensbehoeften. Ook de huisvesting vindt bedrijfsmatig plaats. Het gaat om personen in instellingen zoals verpleeg-, verzorgings- en kindertehuizen, gezinsvervangende tehuizen, revalidatiecentra en penitentiaire inrichtingen, die daar in principe voor langere tijd (zullen) verblijven. 
+
+Positie in het huishouden
+Plaats die een persoon in een huishouden inneemt ten opzichte van de referentiepersoon van het huishouden. De referentiepersoon wordt niet als aparte positie onderscheiden maar neemt een van de andere posities in, behalve die van thuiswonend kind of lid van een institutioneel huishouden.
+
+Referentiepersoon
+Lid van het huishouden ten opzichte van wie de posities van de andere leden in het huishouden worden bepaald en van wie de kenmerken eventueel ook aan het huishouden worden toegekend. Uit de leden van het huishouden wordt de referentiepersoon als volgt gekozen: 
+- als er een paar is binnen het huishouden: de man;
+- als het paar van gelijk geslacht is: de oudste van het paar;
+- in een eenouderhuishouden: de ouder;
+- in een overig huishouden: de oudste meerderjarige man of - als deze ontbreekt - de oudste meerderjarige vrouw.
+"
+Topic,TotaalPersonenInHuishoudens_1,Totaal personen in huishoudens,aantal,0.0,
+TopicGroup,,Personen in particuliere huishoudens,,,"Particulier huishouden
+Eén of meer personen die samen een woonruimte bewonen en zichzelf daar niet-bedrijfsmatig voorzien in de dagelijkse levensbehoeften.
+"
+Topic,TotaalPersonenInParticuliereHuish_2,Totaal personen in particuliere huish.,aantal,0.0,
+Topic,ThuiswonendKind_3,Thuiswonend kind,aantal,0.0,"Persoon ongeacht leeftijd of burgerlijke staat die een kind-ouder relatie heeft met één of twee tot het huishouden behorende ouders.
+
+Onder thuiswonende kinderen worden ook adoptie- en stiefkinderen begrepen, maar geen pleegkinderen."
+Topic,Alleenstaand_4,Alleenstaand,aantal,0.0,"Persoon die alléén zichzelf particulier, dus niet-bedrijfsmatig, voorziet van huisvesting en in dagelijkse levensbehoeften.
+
+Een alleenstaande vormt een eenpersoonshuishouden. Tot eenpersoonshuishoudens worden ook personen gerekend die met anderen op eenzelfde adres wonen maar een eigen huishouding voeren. Alleenstaanden worden in alle burgerlijke staten aangetroffen; zo kunnen gehuwden na het stuklopen van hun relatie (in afwachting van een scheiding) alleen wonen."
+Topic,Samenwonend_5,Samenwonend,aantal,0.0,"Situatie van twee personen die als paar, al dan niet met kinderen, een particulier huishouden vormen."
+Topic,OuderInEenouderhuishouden_6,Ouder in eenouderhuishouden,aantal,0.0,"Persoon die niet samenwoont met een partner, maar wel thuiswonende kinderen heeft.
+
+Thuiswonend kind
+Persoon ongeacht leeftijd of burgerlijke staat die een kind-ouder relatie heeft met één of twee tot het huishouden behorende ouders. Onder thuiswonende kinderen worden ook adoptie- en stiefkinderen begrepen, maar geen pleegkinderen."
+Topic,OverigLidHuishouden_7,Overig lid huishouden,aantal,0.0,"Persoon die anders dan als partner, ouder in een eenouderhuishouden of als thuiswonend kind deel uitmaakt van een particulier huishouden. Te denken valt hierbij bijvoorbeeld aan iemand die samen met broer(s) en/of zus(sen) een huishouden vormt, een pleegkind, of een kostganger die bij een gezin inwoont."
+Topic,PersonenInInstitutioneleHuishoudens_8,Personen in institutionele huishoudens,aantal,0.0,"Institutioneel huishouden
+Eén of meer personen die samen een woonruimte bewonen en daar bedrijfsmatig worden voorzien in dagelijkse levensbehoeften. Ook de huisvesting vindt bedrijfsmatig plaats. Het gaat om personen in instellingen zoals verpleeg-, verzorgings- en kindertehuizen, gezinsvervangende tehuizen, revalidatiecentra en penitentiaire inrichtingen, die daar in principe voor langere tijd (zullen) verblijven"
+TopicGroup,,Particuliere huishoudens,,,"Particuliere huishoudens in Nederland, 1 januari.
+
+Particulier huishouden
+Eén of meer personen die samen een woonruimte bewonen en zichzelf daar niet-bedrijfsmatig voorzien in de dagelijkse levensbehoeften.
+"
+Topic,TotaalParticuliereHuishoudens_9,Totaal particuliere huishoudens,aantal,0.0,"Particulier huishouden
+Eén of meer personen die samen een woonruimte bewonen en zichzelf daar niet-bedrijfsmatig voorzien in de dagelijkse levensbehoeften.
+"
+Topic,GemiddeldeHuishoudensgrootte_10,Gemiddelde huishoudensgrootte,aantal,2.0,Gemiddeld aantal personen dat deel uitmaakt van een particulier huishouden. Wordt berekend door de totale bevolking in particuliere huishoudens te delen door het aantal particuliere huishoudens  

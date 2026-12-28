@@ -1,0 +1,17 @@
+# Emission factors, A1-A3, kg CO2e per kg (GWP-fossil + GWP-luluc, EN 15804+A2), from OEKOBAUDAT 2024-III (BMWSB/BBSR),
+# https://www.oekobaudat.de (data stock OBD_2024_III, CSV export). Written by nhsm.oekobaudat on 2026-12-04 from data/manual/emission_factor_selection.csv.
+# biogenic_kgco2_per_kg = carbon stored in timber (memo, not subtracted). bound_low/high: bounding only.
+material,included,ef_dataset,ef_value,ef_low,ef_high,ef_low_dataset,ef_high_dataset,ef_cem3,ef_cem3_dataset,biogenic_kgco2_per_kg,bound_low,bound_high,notes
+staal,yes,"Reinforcement steel wire (generic dataset, DE)",0.6380075880262807,0.47015777593807473,1.1693240069669022,Reinforcing Steel Coils & Bars,"Galvanized steel profile (electric arc furnace route, high scrap content)",,,0.0,,,Steel in dwellings is mostly reinforcement
+koper,yes,"Copper sheet (generic dataset, DE)",5.087440042444626,3.81558003183347,6.359300053055783,Copper sheet,Copper sheet,,,0.0,,,Only generic copper dataset per kg
+aluminium,yes,"Aluminium section (generic dataset, DE)",10.912692198408896,10.727067679414596,11.30576233075822,Aluminium sheet,4.3.03 Aluminium die-cast parts,,,0.0,,,Window frames
+overig_metaal,no,,,,,,,,,,0.6380075880262807,10.912692198408896,Mixed group of unspecified metals: no single dataset
+hout,yes,"Solid construction timber (generic, 15% moisture / 13% H2O content) (generic dataset, DE)",0.40925882774531025,0.22213344642063043,0.4637445042028565,"Timber spruce (generic, 12% moisture / 10.7% H2O content)",Laminated wood beam softwood (generic),,,1.5989945535444101,,,
+beton,yes,"Ready-mix concrete C25/30 (generic dataset, DE)",0.09652421496323078,0.08724271432565713,0.11191532809225657,Ready-mix concrete C20/25,Ready-mix concrete C30/37,0.05105225643188528,Building products made of concrete and concrete elements - Firmengruppe Max Bögl - Concrete C30/37 blast furnace cement,0.0,,,Typical residential strength class
+baksteen,yes,"Facing brick (generic dataset, DE)",0.3081158204179644,0.17322635849056603,0.3680767560107413,Facing bricks,Roof tile,,,0.0,,,Dutch facades are facing brick
+overige_constructiemineralen,no,,,,,,,,,,0.002772314841497208,0.15577742769724098,"Mixed group (stone, sand, bitumen, sand-lime brick, gypsum; Van Oorschot p. 23-24): no single dataset"
+glas,yes,"Insulated glazing, double pane (generic dataset, DE)",1.8641534151625787,1.7761344997266268,1.9879621001526888,"Multi- pane insulating glass (MIG, 3-pane structure) ? PRESS GLASS Holding SA ? Glass","Insulated glazing, triple pane",,,0.0,,,Per m2 converted with 20.5 kg/m2
+keramiek,yes,"Stoneware tiles glazed (generic dataset, DE)",0.9739823245794745,0.35925322144534827,2.8574504901778948,Stoneware tiles unglazed,Sanitary ceramic,,,0.0,,,Interior wall and floor tiles
+plastic,yes,"Rain drain pipe PVC (generic dataset, DE)",2.3953503206524016,2.16241359849701,2.7354448784013945,"Cable duct PVC, rigid",Sewer pipe PVC,,,0.0,,,"PVC pipes and profiles are the bulk of plastics in dwellings (drainage, sewer, cable ducts)"
+isolatie,yes,"Mineral wool (facade insulation) (generic dataset, DE)",1.4374645751308588,1.3048589554209786,5.881537942990255,Mineral wool insulation panel,PUR rigid foam,,,0.0,,,
+overig,no,,,,,,,,,,,,"Mixed group (electronics, glue, paint, paper; Van Oorschot p. 24): no single dataset"

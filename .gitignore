@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.venv/
+.ipynb_checkpoints/
+
+# Large source files (Van Oorschot PDF, ÖKOBAUDAT export, 52 MB): kept in this folder, not in a git repository
+data/sources/
+
+# Office lock files
+~$*
+
+# Working files, not part of the published project
+*.tmp
+notebooks/Notes*.docx
+notebooks/*_feedback_plan.md
+

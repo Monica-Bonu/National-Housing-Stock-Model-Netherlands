@@ -1,0 +1,9 @@
+# Total material stock (tonnes) in dwellings built after 2000, by dwelling type (all 13 materials).,
+# Source: Van Oorschot et al. (2020), Bijlage C (p. 75), column 'Totaal'. Values as printed (3 significant figures).
+# Used only to derive the floor-area split within single-family (vrijstaand/serieel) and multi-family,,
+# (appartement/woonflat) dwellings: floor area = tonnes / total MI (Tabel B1).,,
+type,cbs_type,total_tonnes
+vrijstaand,single_family,1.42E+08
+serieel,single_family,1.32E+08
+appartement,multi_family,7.91E+07
+woonflat,multi_family,6.51E+07

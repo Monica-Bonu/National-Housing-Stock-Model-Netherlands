@@ -1,0 +1,6 @@
+# Mapping of Van Oorschot dwelling types to the CBS 82550NED dwelling types (Van Oorschot Tabel 3.1, p. 21).
+type,cbs_type,definition
+vrijstaand,single_family,"Detached and semi-detached (twee-onder-een-kap) houses"
+serieel,single_family,"Terraced and corner houses (tussenwoning/geschakeld, hoekwoning)"
+appartement,multi_family,"Apartments in buildings up to 5,000 m2"
+woonflat,multi_family,"Apartments in buildings over 5,000 m2 (high-rise; MI equal to large offices)"

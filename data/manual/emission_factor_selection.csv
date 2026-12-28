@@ -1,0 +1,42 @@
+# Emission factor datasets chosen from OEKOBAUDAT 2024-III (BMWSB/BBSR), module A1-A3, EN 15804+A2. Selected by UUID.
+# role: value = central; low/high = sensitivity test; cem3 = extra test (concrete with blast-furnace cement);
+#   bound_low/bound_high = bounding range for a mixed group (their average is the factor used).
+# factor: multiplies the dataset's factor (default 1). Used only where OEKOBAUDAT has one dataset (copper: -/+25%, as for MI).
+# Rule: prefer OEKOBAUDAT generic datasets; use an industry average or specific dataset only where no suitable generic one exists.
+# Low and high datasets give balanced ranges for clay brick, copper, steel, glass and insulation; CEM III variant; other-metals bounds.
+material,role,uuid,name_en,factor,note
+beton,value,a71e60a5-b64b-4715-ae8a-c8c8819149d2,Ready-mix concrete C25/30,1,Typical residential strength class
+beton,low,e3d7a045-ee91-43ac-8fb4-a5216c65ba0b,Ready-mix concrete C20/25,1,
+beton,high,d6f982e3-beda-49f0-a298-694fcbf3ba38,Ready-mix concrete C30/37,1,
+beton,cem3,69cb90b8-560a-4bce-b4f8-7fa5220eccdc,Concrete C30/37 blast furnace cement (Max Boegl),1,"Specific dataset (DE). Dutch ready-mix often uses CEM III; the Dutch NMD is not freely available"
+staal,value,f6861618-5a92-4c3a-94ba-9f7329b29662,Reinforcement steel wire,1,Steel in dwellings is mostly reinforcement
+staal,low,b14811fa-c9ad-4073-9d8f-68ad1fcd4d1d,Reinforcing Steel Coils & Bars,1,"Industry average dataset (DE), per 1000 kg"
+staal,high,42de525f-7c48-4722-b503-6f423b39b4f4,"Galvanized steel profile (electric arc furnace route, high scrap content)",1,"Structural sections, same production route as rebar"
+baksteen,value,1401638f-b9d7-4b33-9444-b072e2756f49,Facing brick,1,Dutch facades are facing brick
+baksteen,low,127a23f5-d954-41c9-8f8a-ecca18aca691,Facing bricks,1,"Industry average dataset of the German brick industry (no generic safety margin)"
+baksteen,high,592ffe6e-4c21-4a24-ba67-273acbfca373,Roof tile,1,"Clay roof tiles, the other main clay product in dwellings"
+hout,value,6b363ddc-f127-4d44-9f4b-54daada07465,Solid construction timber (generic),1,
+hout,low,f00557bd-5b73-4624-8c7b-834db8e8b106,Timber spruce (generic),1,
+hout,high,aeab0f39-5eab-422f-8c4b-822bb98aa63c,Laminated wood beam softwood (generic),1,
+glas,value,d7bf4202-d1a8-4f3e-8861-c3d78cd2bf70,"Insulated glazing, double pane",1,Per m2 converted with 20.5 kg/m2
+glas,low,7ca6b663-d17e-42dd-9cad-8b4df788c352,"Multi-pane insulating glass (MIG, 3-pane structure), PRESS GLASS",1,"Average dataset (RER); lowest insulating-glass dataset per kg"
+glas,high,ba58d8b9-945b-4428-b4e0-aecda8b3df18,"Insulated glazing, triple pane",1,
+keramiek,value,5618689c-57a8-4860-85d3-7403ad5ba201,Stoneware tiles glazed,1,Interior wall and floor tiles
+keramiek,low,91935678-1a09-43e0-8a84-294522407ac3,Stoneware tiles unglazed,1,
+keramiek,high,f1974493-0668-4b34-880b-21c3f27345bc,Sanitary ceramic,1,
+plastic,value,183aa7d9-93cc-4851-8b92-a5180db247cc,Rain drain pipe PVC,1,"PVC pipes and profiles are the bulk of plastics in dwellings (drainage, sewer, cable ducts)"
+plastic,low,0c97fb5f-67df-495e-bac5-f5d931f58a90,"Cable duct PVC, rigid",1,
+plastic,high,d3f0a22a-a93b-471b-ae73-67e8646d2f7d,Sewer pipe PVC,1,
+isolatie,value,50d421e2-3a7b-4659-92a4-f20d6a52fcf0,Mineral wool (facade insulation),1,
+isolatie,low,5ad90c89-55b4-495f-9879-9b19356a2d1a,Mineral wool insulation panel,1,
+isolatie,high,b960f95d-466b-4014-9565-64e51407a364,PUR rigid foam,1,"PIR/PUR boards, common in Dutch new-build roofs and cavity walls"
+aluminium,value,3feca796-791b-46d3-8160-95ef243ffb9d,Aluminium section,1,Window frames
+aluminium,low,143a4df2-563e-4ef9-b75b-90e1cf9f7ef9,Aluminium sheet,1,
+aluminium,high,d9bfad25-c581-4fe3-b5e3-171ddb59c808,Aluminium die-cast parts,1,
+koper,value,e5a4ebf9-0e5c-4fd8-bb04-1acb5497312f,Copper sheet,1,Only generic copper dataset per kg
+koper,low,e5a4ebf9-0e5c-4fd8-bb04-1acb5497312f,Copper sheet,0.75,No second copper dataset in OEKOBAUDAT: central -25%
+koper,high,e5a4ebf9-0e5c-4fd8-bb04-1acb5497312f,Copper sheet,1.25,No second copper dataset in OEKOBAUDAT: central +25%
+overige_constructiemineralen,bound_low,286b0072-1001-4e5f-baa2-282230755243,Sand 0/2,1,No single dataset: average of low and high used
+overige_constructiemineralen,bound_high,c916ceb3-a44d-40b7-8984-861afa589956,Sand-lime brick,1,No single dataset: average of low and high used
+overig_metaal,bound_low,f6861618-5a92-4c3a-94ba-9f7329b29662,Reinforcement steel wire,1,No single dataset: average of low (steel) and high (aluminium) used
+overig_metaal,bound_high,3feca796-791b-46d3-8160-95ef243ffb9d,Aluminium section,1,No single dataset: average of low (steel) and high (aluminium) used

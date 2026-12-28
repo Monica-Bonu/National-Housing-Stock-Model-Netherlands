@@ -1,0 +1,17 @@
+check,value,criterion,result,note
+"Mass balance, max |error| over all years and scenarios (dwellings)",3.725290298461914e-09,< 1e-06,pass,
+Calibration: modelled 2025 demolitions vs target (relative error),3.3306690738754696e-15,< 0.001,pass,"target 10,376 = mean CBS sloop [2020, 2024]"
+Split: replacement + household size + population = S1 (max relative gap),0.0,< 1e-06,pass,
+"S0: additions = demolitions + other withdrawals every year (max |gap|, dwellings)",2.3528627934865654e-09,< 1e-6,pass,
+New build 2025: modelled vs CBS nieuwbouw 2025 (relative difference),0.06424081776131829,within +/-25%,pass,"model 73,634 vs CBS 69,189; new build = (1 - c) N(t), c = 24.0% conversions"
+All additions N(2025): modelled vs CBS nieuwbouw + overige toevoeging 2025,0.10724997925392077,within +/-25%,pass,"model 96,920 vs CBS 87,532"
+Demolitions 2025: modelled vs CBS sloop 2025 (out of sample),0.08637838969741019,information,info,"model 10,376 vs CBS 9,551"
+Dwellings per household r (expected just below 1),0.9773566145113127,< 1,pass,
+Implied mean lifetime vs literature (years),194.39333976836573,information,info,Deetman et al. 2020 W. Europe 63 yr; Yang et al. 2022 NL 130 yr; calibrated lambda 217.8
+"Emissions per m2 gross floor area (kg CO2e, A1-A3, all materials) within DGBC/NIBE range",241.064365584784,190-373,pass,A1-A5 benchmark 286 (190-373); g = 0.748
+"Emissions per m2 gross, groups without a single factor at their high factor, within DGBC/NIBE range",275.46886317548757,190-373,pass,at their low factor 207; other construction minerals (sand to sand-lime brick) and other metals (steel to aluminium)
+Emissions per m2 gross vs RMI A1-A3 low-rise benchmark (ratio),1.310132421656435,information,info,RMI 184 kg CO2e/m2 (US/Canada/Europe)
+Usable/gross floor-area ratio g: Van Oorschot form factors vs PBL,0.7482299187176245,information,info,PBL RUDIFUN 0.76; used: van_oorschot
+Share of material mass with a single emission-factor dataset,0.76648430432913,information,info,"no single dataset: overig_metaal, overige_constructiemineralen, overig"
+"Material intensity, 6 materials: Deetman/Marinova vs Van Oorschot (ratio)",0.7290876294235206,information,info,"1115 vs 1530 kg/m2 GO (Table B3 vs B1, same type weights)"
+"Total material intensity (kg/m2 GO, all 13 groups) vs Sprecher et al. 2022 range of type averages",2114.6497137004044,information,info,"Sprecher 612-1,909 kg/m2 (demolished buildings); concrete 1432 vs 908 kg/m2"

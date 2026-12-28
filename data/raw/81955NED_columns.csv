@@ -1,0 +1,28 @@
+Type,Key,Title,Unit,Decimals,Description
+Dimension,Gebruiksfunctie,Gebruiksfunctie,,,Gebruiksfuncties woningen en niet-woningen
+GeoDimension,RegioS,Regio's,,,
+TimeDimension,Perioden,Perioden,,,
+Topic,BeginstandVoorraad_1,Beginstand voorraad,aantal,0.0,"Aantal aan het begin van de periode.
+
+In sommige gevallen is in de BAG een mutatie doorgevoerd, waarbij het adresgegeven pas geldig is ná de geldigheid van de mutatie of het adresgegeven is na de peildatum ingetrokken. Deze mutatie is dan op dat moment niet adresseerbaar en wordt niet als mutatie meegenomen in de publicatie. In dat geval wijkt de eindstand af van de beginstand plus het saldo van de mutatie, of de beginstand wijkt af van de eindstand van de voorgaande maand."
+Topic,Nieuwbouw_2,Nieuwbouw,aantal,0.0,Door nieuwbouw aan de voorraad toegevoegd.
+Topic,OverigeToevoeging_3,Overige toevoeging,aantal,0.0,"Om andere redenen dan nieuwbouw aan de voorraad toegevoegd, bijvoorbeeld splitsing, verbouw of verandering van gebruiksfunctie."
+Topic,Sloop_4,Sloop,aantal,0.0,Door sloop aan de voorraad onttrokken.
+Topic,OverigeOnttrekking_5,Overige onttrekking,aantal,0.0,"Om andere redenen dan sloop onttrokken aan de voorraad, zoals samenvoeging of verandering van gebruiksfunctie."
+Topic,Correctie_6,Correctie,aantal,0.0,"Saldo van negatieve en positieve (administratieve) correcties.
+
+Onder correcties vallen:
+- Een mutatie die betrekking heeft op een al eerder gepubliceerde periode.
+- Een mutatie die een onlogische statusovergang van een verblijfsobject oplevert; bijvoorbeeld van ‘in gebruik’ naar ‘gevormd’.
+- Een mutatie van een verblijfsobject die al in eerdere periode(n) aan de voorraad is toegevoegd en/of onttrokken.
+
+Correcties op dubbeltellingen in 2012 en 2013:
+Sommige woningen die in 2012 en 2013 op basis van de BAG als nieuwbouw werden afgeleid, stonden al geregistreerd in het tot 2012 gebruikte CBS-Woningregister. De woningen die van 1992 tot 2012 al zijn aangemeld als nieuwbouw zijn in de definitieve cijfers verwerkt onder 'Correctie'. 
+Woningen die van 2010 tot 2012 in de CBS-Woningenquete al waren afgemeld vanwege sloop, doch ook als sloop zijn afgeleid uit de BAG, zijn alleen in verslagjaar 2012 opgenomen onder 'Correctie'. In 2013 was het aantal dubbel getelde sloop te gering voor het toepassen van een correctie.
+De correcties op dubbeltellingen zijn alleen toegepast op woningen, en niet op niet-woningen."
+Topic,SaldoVoorraad_7,Saldo voorraad,aantal,0.0,"Het aantal dat aan de voorraad is toegevoegd minus het aantal dat aan de voorraad is onttrokken, plus correcties."
+Topic,EindstandVoorraad_8,Eindstand voorraad,aantal,0.0,"Aantal in de voorraad aan het einde van de periode.
+
+In sommige gevallen is in de BAG een mutatie doorgevoerd, waarbij het adresgegeven pas geldig is ná de geldigheid van de mutatie of het adresgegeven is na de peildatum ingetrokken. Deze mutatie is dan op dat moment niet adresseerbaar en wordt niet als mutatie meegenomen in de publicatie. In dat geval wijkt de eindstand af van de beginstand plus het saldo van de mutatie, of de beginstand wijkt af van de eindstand van de voorgaande maand.
+
+Bij gebruiksfuncties van niet-woningen kan de eindvoorraad afwijken van de som van beginvoorraad en mutatiesaldo omdat verandering van gebruiksfunctie (bijv. van kantoorfunctie naar winkelfunctie) niet als mutatie wordt geregistreerd, maar wel zichtbaar wordt in de eindvoorraad."

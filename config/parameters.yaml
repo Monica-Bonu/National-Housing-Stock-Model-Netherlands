@@ -1,0 +1,274 @@
+# Settings and assumptions of the housing stock model.
+#
+# Values that follow directly from data (S2025, r, cohorts, a_new, w_j, lambda, MI, EF)
+# are NOT typed here: the code computes them from data/raw and data/manual and writes the
+# full register, with values, to outputs/tables/parameter_register.csv.
+# This file holds the choices: which table/class/years, literature values, and the
+# low/high values for the sensitivity tests.
+
+time:
+  start: 2025          # stock measured on 1 January, 2025-2050
+  end: 2050            # construction years 2025-2049
+
+files:
+  # Every input file the model reads. All files are already in data/; the model downloads nothing
+  # (CBS tables were fetched once with `python run.py cbs`, logged in data/raw/data_log.csv).
+  cbs:                 # CBS table id -> file in data/raw/ (national rows)
+    86030NED: 86030NED_populationrecord_nhsm.csv
+    82550NED: 82550NED_buildingtype_nhsm.csv
+    82235NED: 82235NED_constructionperiod_nhsm.csv
+    81955NED: 81955NED_buildinguse_nhsm.csv
+    86036NED: 86036NED_forecastintervals_nhsm.csv
+  data_log: data_log.csv
+  manual:              # role -> file in data/manual/
+    materials: materials.csv                                              # the 13 material groups: names, status, colour
+    mi: van_oorschot_mi_post2000_materialintensity_nhsm.csv               # Van Oorschot et al. (2020) Table B1
+    stock_tonnes: van_oorschot_stock_tonnes_post2000_floorareasplit_nhsm.csv   # Appendix C
+    mi_alt: marinova_deetman_mi.csv                                       # Table B3 (low/high)
+    type_map: dwelling_type_map.csv
+    ef_selection: emission_factor_selection.csv
+    ef: emission_factors_nhsm.csv
+    ef_datasets: emission_factor_datasets.csv
+    decision_log: decision_log.csv
+  oekobaudat: oekobaudat_2024-III/OBD_2024_III.csv                        # in data/sources/ (52 MB)
+
+households:
+  table: 86030NED      # CBS household forecast, kerncijfers 2025-2070 (central forecast)
+  P_column: TotaalPersonenInParticuliereHuish_2
+  H_column: TotaalParticuliereHuishoudens_9
+  h_cbs_column: GemiddeldeHuishoudensgrootte_22   # rounded; kept for comparison only, not used
+  H2025_expected: 8466181                          # expected value, to check the input table
+  one_person_column: Eenpersoonshuishouden_10      # used only by the dwelling-size variant
+  date_set: 2026-11-27
+
+household_intervals:
+  # CBS 86036NED: 67% and 95% forecast intervals of the household forecast (sensitivity test).
+  # h is given rounded to 2 decimals, so the bound/central ratio of h (and of P) is normalised to 1 in 2025
+  # and smoothed with a quadratic in (t - 2025) through 0 at 2025. P keeps CBS's own unrounded values.
+  table: 86036NED
+  sex: T001038                  # men and women
+  central: MW00000
+  low: MOG0067                  # lower bound of the 67% interval
+  high: MBG0067                 # upper bound of the 67% interval
+  h_column: GemiddeldeHuishoudensgrootte_10
+  source: "CBS 86036NED, Prognose-intervallen personen in huishoudens 2025-2070 (Nieuw, 2024-12-17)"
+  date_set: 2026-12-04
+
+stock:
+  table: 82550NED      # exact counts (82235NED stock columns are rounded to thousands)
+  edition_year: 2025   # stock on 1 January 2025
+  total_type: T001100  # Woningtype: Totaal
+  total_class: T001018 # Bouwjaarklasse: Totaal
+  crosscheck_table: 81955NED   # EindstandVoorraad 2024 (exact) should equal S2025
+  date_set: 2026-11-27
+
+cohorts:
+  # Construction classes of 82550NED, 1 Jan 2025, national row. 'Vanaf 2025' (4 dwellings) and 'Onbekend'
+  # (9 dwellings) are left out; the remaining classes are scaled to S2025.
+  # single_year: true spreads each class evenly over its build years (start .. end-1, each at mid-year
+  # y + 0.5, so the class mean equals the class midpoint); false = one cohort per class at the midpoint.
+  # The oldest class always keeps its assumed build year.
+  single_year: true
+  exclude_classes: [ZW25824, ZW25798]
+  oldest_class: ZW10401          # '1000 tot 1850'
+  oldest_build_year:
+    value: 1800
+    low: 1750
+    high: 1840
+    source: "Own assumption (the oldest class has no start year in the CBS data). Tested: 1750-1840 moves calibrated lambda by about 3%."
+  date_set: 2026-11-27
+
+demolition:
+  k:
+    value: 2.95
+    low: 1.97
+    high: 4.16
+    source: "Deetman et al. 2020, Table 3 (Western Europe 2.95; also used by Yang et al. 2022 for NL). Low/high: Deetman Table 3 values for Canada/Mexico (1.97) and the United States (4.16). Lambda is recalibrated for each k."
+  calibration:
+    table: 82235NED
+    column: Sloop_6
+    years: [2020, 2024]            # target = mean CBS demolitions (sloop) over these years
+    low_high_rule: "min and max single-year sloop within the calibration years"
+    source: "CBS 82235NED, Sloop. Lambda set by bisection so modelled 2025 demolitions = target."
+  literature:
+    # For comparison with the calibrated lambda and for the literature-lifetime test.
+    deetman_2020_western_europe: {k: 2.95, scale: 70.82, mean: 63,
+      source: "Deetman et al. 2020, J. Clean. Prod. 245, 118658, Table 3 (p. 6): Western Europe, residential buildings"}
+    yang_2022_netherlands: {k: 2.95, mean: 130,
+      source: "Yang et al. 2022, Applied Energy 306, 118060, section 2.2.1 (p. 3): mean lifetime of Dutch buildings 130 yr, k from Deetman et al.; buildings before 1900 never demolished"}
+  exclude_pre1905_variant:
+    build_year_before: 1905
+    source: "Variant following Yang et al. 2022 (buildings built before 1900 are not demolished); nearest class boundary in 82550NED is 1905."
+  date_set: 2026-11-27
+
+dwellings_per_household:
+  # r = S2025 / H(2025). Constant in the central run.
+  # A constant r that differs from S2025/H(2025) would force a one-off jump in 2025.
+  # The sensitivity test therefore lets r drift linearly from its 2025 value to
+  # r x (1 + drift) in 2050. drift_in_S0: false keeps r constant in S0-S3 and reports the
+  # drift as its own part of S1 ('occupancy'); true = drift in every scenario, absorbed by 'replacement'.
+  drift_in_S0: false
+  drift_low: -0.02
+  drift_high: 0.02
+  source: "Own assumption for sensitivity: +/-2% drift by 2050 (vacancy, second homes, shared dwellings)."
+  date_set: 2026-11-27
+
+conversions:
+  # N(t) covers all CBS additions to the stock (nieuwbouw + overige toevoeging), not only new build.
+  # It is split into new build (1 - c) N(t) and conversions c N(t). Only new build needs new materials.
+  # c = overige toevoeging / (nieuwbouw + overige toevoeging), CBS 82235NED, summed over `years`.
+  enabled: true                  # false = all additions are new build
+  table: 82235NED
+  years: [2020, 2024]
+  new_build_column: Nieuwbouw_2
+  other_additions_column: OverigeToevoeging_3
+  mi_factor: 0.0                 # material use per converted dwelling, as a share of a new-built one (central)
+  mi_factor_high: 0.25           # higher value, not used in the sensitivity tests below
+  source: "CBS 82235NED. Conversions (overige toevoeging) reuse an existing building; their material use is set to zero."
+  date_set: 2026-12-04
+
+other_withdrawals:
+  # Dwellings that leave the stock without demolition (overige onttrekking: merged, or given another use).
+  # Rate o = sum of other withdrawals / sum of the stock on 1 January, over `years`; constant to 2050 and spread
+  # evenly over the cohorts. enabled: false = only demolitions leave the stock.
+  enabled: true
+  table: 82235NED
+  years: [2020, 2024]
+  column: OverigeOnttrekking_4
+  stock_column: BeginstandVoorraad_1            # in thousands
+  source: "CBS 82235NED, Overige onttrekking and Beginstand voorraad"
+  date_set: 2026-12-28
+
+floor_area:
+  table: 82550NED
+  edition_year: 2026             # stock on 1 Jan 2026: the 2015-2024 class is complete
+  class: ZW25825                 # '2015 tot 2025' = dwellings built 2015-2024
+  types: {ZW10290: single_family, ZW10340: multi_family}
+  low_class: ZW25824             # 'Vanaf 2025' = built in 2025 (smaller, more apartments)
+  high_class: ZW25796            # '2005 tot 2015'
+  source: "CBS 82550NED mean usable floor area (GO, m2). a_new = sum(n_j a_j)/sum(n_j). w_j = floor-area shares n_j a_j / sum(n_j a_j), because MI is per m2."
+  date_set: 2026-11-27
+
+emission_factors:
+  # Chosen datasets: data/manual/emission_factor_selection.csv; values: data/manual/emission_factors_nhsm.csv
+  # (written by `python run.py oekobaudat`).
+  source: "OEKOBAUDAT 2024-III (BMWSB/BBSR), generic datasets, EN 15804+A2, module A1-A3"
+  indicator: "GWP-fossil + GWP-luluc (GWP excluding biogenic carbon); timber biogenic carbon as memo"
+  date_set: 2026-11-27
+
+gross_floor_area:
+  # g = usable (GO) / gross (BVO). Van Oorschot et al. converted the MI from BVO to GO with form factors per
+  # dwelling type (Tabel 3.2); converting back with the same factors keeps the per-m2-gross benchmark consistent.
+  # use: van_oorschot or pbl (g = 0.76).
+  use: van_oorschot
+  g: 0.76                        # PBL RUDIFUN 2022 (shown for comparison)
+  source: "PBL (2022) RUDIFUN 2022"
+  van_oorschot_form_factors: {vrijstaand: 0.71, serieel: 0.69, appartement: 0.92, woonflat: 0.91}
+  van_oorschot_source: "Van Oorschot et al. (2020), Tabel 3.2 (p. 23), from Arnoldussen et al. (2019)"
+
+material_intensity:
+  # MI sensitivity range. two_sided: true: where the alternative source does not give a lower (higher)
+  # value, use central -/+ fallback; false = low or high can equal central.
+  two_sided: true
+  fallback: 0.25
+  # Plausibility check: total MI (kg/m2 GO, all 13 groups) against other studies,
+  # as compiled and converted to GO by Van Oorschot et al. (2020), Bijlage B.
+  plausibility_source: "Van Oorschot et al. (2020) Tabel B3 (Deetman/Marinova, 6 materials)"
+  # Second check: measured MI of demolished Dutch residential buildings. Plausibility only;
+  # not used in the calculation. Floor area = functional (usable) floor area from BAG, so close to GO.
+  literature:
+    sprecher_2022_residential:
+      source: "Sprecher et al. (2022), J. Ind. Ecol. 26(1), Table 4 p. 7 (residential averages, 'our results')"
+      kg_per_m2: {beton: 908, baksteen: 392, hout: 103.3, staal: 28.9, glas: 19.6}
+      total_range: [612, 1909]   # average MI per building type, all seven types (p. 5)
+      note: "demolished, mostly post-war buildings; steel in reinforced concrete was not recorded"
+
+benchmarks:
+  # The check is two-sided: emissions per m2 gross must fall within low-high.
+  dgbc_nibe_A1A5_kgco2e_per_m2_gross: {value: 286, low: 190, high: 373, source: "DGBC & NIBE, Achtergrondrapport Paris Proof materiaalgebonden emissies v1.1"}
+  rmi_A1A3_kgco2e_per_m2:            {value: 184, source: "Magwood, Huynh & Olgyay (2023), RMI"}
+
+pass_criteria:
+  mass_balance_abs_dwellings: 1.0e-6
+  calibration_rel: 0.001
+  attribution_abs: 1.0e-6        # relative to S1 total, i.e. parts sum to S1
+  n2025_vs_cbs_rel: 0.25         # modelled new build 2025 vs CBS nieuwbouw; additions vs nieuwbouw + overige toevoeging
+  cbs_check_year: 2025
+  date_set: 2026-11-27
+
+sensitivity:
+  # One-at-a-time tests. Each test changes one model setting (a field of model.Settings).
+  # A value 'cfg:a.b.c' is read from this file; 'calc:name' is calculated from the data
+  # (a_low, a_high, target_low, target_high). Labels can use {value}, {y0} and {y1} (calibration years).
+  # extra: true marks tests of the forecast, literature lifetimes, conversions, cement and dwelling size, beyond
+  # the five main inputs. Reported: cumulative S1 emissions, all materials. Adding a test = adding an entry here.
+  - input: r (dwellings per household)
+    symbol: r
+    setting: r_drift
+    cases:
+      low:  {value: "cfg:dwellings_per_household.drift_low",  label: "drifts to {value:+.0%} by 2050"}
+      high: {value: "cfg:dwellings_per_household.drift_high", label: "drifts to {value:+.0%} by 2050"}
+  - input: Weibull scale (via calibration target)
+    symbol: lambda
+    setting: calib_target
+    cases:
+      low:  {value: "calc:target_high", label: "target = max sloop {y0}-{y1} ({value:,.0f})"}
+      high: {value: "calc:target_low",  label: "target = min sloop {y0}-{y1} ({value:,.0f})"}
+  - input: Floor area per new dwelling
+    symbol: a_new
+    setting: a_new
+    cases:
+      low:  {value: "calc:a_low",  label: "{value:.2f} m2 (built 2025)"}
+      high: {value: "calc:a_high", label: "{value:.2f} m2 (built 2005-2014)"}
+  - input: Material intensities
+    symbol: MI_m
+    setting: mi_variant
+    cases:
+      low:  {value: low,  label: "min(Van Oorschot, Deetman/Marinova); -25% where not lower"}
+      high: {value: high, label: "max(Van Oorschot, Deetman/Marinova); +25% where not higher"}
+  - input: Emission factors
+    symbol: EF_m
+    setting: ef_variant
+    cases:
+      low:  {value: low,  label: "OEKOBAUDAT low datasets"}
+      high: {value: high, label: "OEKOBAUDAT high datasets"}
+  - input: Household size h(t), CBS 67% interval
+    symbol: h
+    setting: h_bound
+    extra: true
+    cases:
+      low:  {value: low,  label: "lower bound of the 67% interval (more households)"}
+      high: {value: high, label: "upper bound of the 67% interval (fewer households)"}
+  - input: Population P(t), CBS 67% interval
+    symbol: P
+    setting: p_bound
+    extra: true
+    cases:
+      low:  {value: low,  label: "lower bound of the 67% interval"}
+      high: {value: high, label: "upper bound of the 67% interval"}
+  - input: Weibull scale from the literature
+    symbol: lambda
+    setting: lam
+    extra: true
+    cases:
+      low:  {value: "cfg:demolition.literature.deetman_2020_western_europe.scale", label: "Deetman et al. 2020 W. Europe (lambda {value:.2f}, mean 63 yr)"}
+      high: {value: "calc:lam_yang", label: "Yang et al. 2022 NL (lambda {value:.2f}, mean 130 yr)"}
+  - input: Conversion share of additions
+    symbol: c
+    setting: conversion_share
+    extra: true
+    cases:
+      low:  {value: "calc:conversion_min", label: "{value:.2%}: lowest single year {y0}-{y1}"}
+      high: {value: "calc:conversion_max", label: "{value:.2%}: highest single year {y0}-{y1}"}
+  - input: Concrete with CEM III cement
+    symbol: EF_concrete
+    setting: ef_variant
+    extra: true
+    cases:
+      variant: {value: cem3, label: "OEKOBAUDAT C30/37 CEM III (Max Boegl, one company's product)"}
+  - input: Dwelling size follows household size
+    symbol: a_new, w_j
+    setting: size_by_household
+    extra: true
+    cases:
+      variant: {value: true, label: "growth in one-person households gets multi-family floor area and MI"}

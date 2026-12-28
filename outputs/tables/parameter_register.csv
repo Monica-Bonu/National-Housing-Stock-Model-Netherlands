@@ -1,0 +1,26 @@
+Item,Symbol,Value,Unit,Source,Status,Date set
+"Private households, 1 Jan 2025",H(2025),"8,466,181",households,CBS 86030NED,Set,2026-11-27
+"People in private households, 1 Jan 2025",P(2025),"17,748,210",persons,CBS 86030NED,Set,2026-11-27
+Household size 2025 (unrounded),h(2025),2.0964,persons/household,"P/H, CBS 86030NED",Calculated,2026-11-27
+"Dwelling stock, 1 Jan 2025",S2025,"8,274,478",dwellings,CBS 82550NED national total (= 81955NED eindstand 2024),Set,2026-11-27
+Dwellings per household,r,0.97736,-,S2025 / H(2025),Calculated,2026-11-27
+Construction periods and build years,-,"12 classes as 176 cohorts (single build years, mid-year); oldest class 1800",year,CBS 82550NED; oldest build year own assumption,Set,2026-11-27
+Weibull shape,k,2.95,-,"Deetman et al. 2020, Table 3 (Western Europe 2.95; also used by Yang et al. 2022 for NL). Low/high: Deetman Table 3 values for Canada/Mexico (1.97) and the United States (4.16). Lambda is recalibrated for each k.",Set,2026-11-27
+Weibull scale,lambda,217.85,years,"Calibrated: modelled 2025 demolitions = 10,376 (mean CBS sloop 2020-2024, 82235NED)",Set,2026-11-27
+Implied mean lifetime,-,194.4,years,lambda * Gamma(1 + 1/k),Calculated,2026-11-27
+Mean lifetime in the literature,-,63 (W. Europe); 130 (NL),years,Deetman et al. 2020 Table 3; Yang et al. 2022 section 2.2.1,Set,2026-11-27
+Conversions as share of additions,c,0.2403,-,"CBS 82235NED overige toevoeging / (nieuwbouw + overige toevoeging), 2020-2024",Calculated,2026-11-27
+"Other withdrawals per year, share of the stock",o,0.000977,-,"CBS 82235NED overige onttrekking / stock on 1 January, 2020-2024",Calculated,2026-11-27
+Material use of a conversion (share of new build),-,0.0,-,Own assumption,Set,2026-11-27
+Usable floor area per new dwelling,a_new,116.2,m2 GO,"CBS 82550NED, class 2015-2024, stock 1 Jan 2026",Set,2026-11-27
+Dwelling-type shares in new construction (floor area),w_j,vrijstaand 0.333; serieel 0.389; appartement 0.147; woonflat 0.131,-,CBS 82550NED (single/multi) x Van Oorschot et al. App. C (within),Set,2026-11-27
+"Material intensities, weighted, all 13 groups",MI_m,2114.6,kg/m2 GO,"Van Oorschot et al. (2020) Table B1, post-2000",Set,2026-11-27
+"Material intensities, included materials",MI_m,1620.8,kg/m2 GO,Materials with an OEKOBAUDAT dataset,Set,2026-11-27
+Emission factor per material (OEKOBAUDAT dataset),EF_m,see outputs/tables/materials.csv,kg CO2e/kg,"OEKOBAUDAT 2024-III, GWP-fossil + GWP-luluc, A1-A3",Set,2026-11-27
+Benchmark A1-A5 per m2 gross,-,286 (190-373),kg CO2e/m2,DGBC/NIBE v1.1,Set,2026-11-27
+Ratio usable to gross floor area,g,0.7482,-,"Van Oorschot et al. (2020), Tabel 3.2 (p. 23), from Arnoldussen et al. (2019); PBL RUDIFUN 2022: 0.76",Calculated,2026-11-27
+Household forecast intervals (sensitivity),"h, P",67% interval bounds,-,"CBS 86036NED, Prognose-intervallen personen in huishoudens 2025-2070 (Nieuw, 2024-12-17)",Set,2026-11-27
+Pass criteria for model checks,-,see outputs/tables/checks.csv,-,Own choice,Set,2026-11-27
+Low and high values for sensitivity tests,-,see outputs/tables/sensitivity.csv,-,config/parameters.yaml,Set,2026-11-27
+Download date and version of each data file,-,see outputs/tables/data_log.csv,-,data/raw/data_log.csv,Set,2026-11-27
+Publication year of Van Oorschot et al.,-,2020 (draft Nov 2020; on cbs.nl 2021),-,Title page and PDF metadata,Verified,2026-11-27

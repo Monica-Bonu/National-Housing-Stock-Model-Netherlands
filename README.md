@@ -144,6 +144,12 @@ pip install -r requirements.txt
 python run.py
 ```
 
+To open the notebooks, first register the kernel they use (only needed once):
+
+```
+python -m ipykernel install --user --name nhsm --display-name "Python 3.11 (nhsm)"
+```
+
 ## References
 
 - Berrill, P., Gillingham, K.T. & Hertwich, E.G. (2021). Drivers of change in US residential energy consumption and greenhouse gas emissions, 1990-2015. *Environmental Research Letters* 16, 034045.
